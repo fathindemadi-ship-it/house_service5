@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Admin — Hearth &amp; Hand Home Services</title>
+  <meta name="description" content="Demo administration dashboard for the Hearth & Hand Home Services storefront — manage service packages and Home Care Journal articles locally in your browser.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F5EFE6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='1' y='1' width='42' height='42' rx='12' fill='%23D87355'/%3E%3Cpath d='M22 9.5 L35 20.5 V33.5 A2 2 0 0 1 33 35.5 H11 A2 2 0 0 1 9 33.5 V20.5 Z' fill='none' stroke='%23FFF7ED' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M22 30.5C19.2 28.5 17 26.6 17 24.4a2.6 2.6 0 0 1 5-1.8 2.6 2.6 0 0 1 5 1.8c0 2.2-2.2 4.1-5 6.1Z' fill='%23FFF7ED'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">Skip to content</a>
+
+  <!-- ============ DEMO LOGIN (front-end gate only — NOT secure) ============ -->
+  <div id="authView">
+    <div class="login-wrap">
+      <div class="admin-banner" style="width:min(440px,100%)" role="note">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5L21.5 20h-19L12 3.5z"/><path d="M12 10v4.5M12 17.2h.01"/></svg>
+        <span><strong>Demonstration login only.</strong> This gate is client-side JavaScript for demo purposes — it is not production-secure authentication, and no real account or server is involved.</span>
+      </div>
+
+      <div class="login-card">
+        <div class="login-head">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="42" height="42" rx="12" fill="#D87355"/>
+            <path d="M22 9.5 L35 20.5 V33.5 A2 2 0 0 1 33 35.5 H11 A2 2 0 0 1 9 33.5 V20.5 Z" fill="none" stroke="#FFF7ED" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M22 30.5C19.2 28.5 17 26.6 17 24.4a2.6 2.6 0 0 1 5-1.8 2.6 2.6 0 0 1 5 1.8c0 2.2-2.2 4.1-5 6.1Z" fill="#FFF7ED"/>
+          </svg>
+          <h1>Admin sign in</h1>
+          <p>Hearth &amp; Hand demo dashboard</p>
+        </div>
+
+        <div class="demo-creds" aria-label="Demo credentials">
+          <span style="font-weight:600">Use the pre-filled demo credentials:</span>
+          <span><code>admin@hearthandhand.demo</code></span>
+          <span><code>homepro2026</code></span>
+        </div>
+
+        <button class="btn btn-outline btn-sm btn-block" id="fillCreds" type="button">Fill demo credentials</button>
+
+        <form id="loginForm" novalidate>
+          <div class="field" style="margin-bottom:14px">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" value="admin@hearthandhand.demo">
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Demo password" value="homepro2026">
+          </div>
+          <div class="login-error" id="loginError" hidden style="margin-top:14px">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5L21.5 20h-19L12 3.5z"/><path d="M12 10v4.5M12 17.2h.01"/></svg>
+            <span>Incorrect email or password.</span>
+          </div>
+          <button class="btn btn-dark btn-block" type="submit" style="margin-top:18px">Sign in to demo dashboard</button>
+        </form>
+
+        <p class="login-foot"><a href="./index.html">Back to storefront</a></p>
+      </div>
+
+      <p class="login-foot">All demo data is stored locally in your browser via localStorage — nothing is uploaded.</p>
+    </div>
+  </div>
+
+  <!-- ============ DASHBOARD ============ -->
+  <div id="appView" hidden>
+    <header class="admin-topbar">
+      <div class="admin-topbar-inner">
+        <a class="brand" href="./index.html" aria-label="Hearth and Hand — view site">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false" style="width:38px;height:38px">
+            <rect x="1" y="1" width="42" height="42" rx="12" fill="#D87355"/>
+            <path d="M22 9.5 L35 20.5 V33.5 A2 2 0 0 1 33 35.5 H11 A2 2 0 0 1 9 33.5 V20.5 Z" fill="none" stroke="#FFF7ED" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M22 30.5C19.2 28.5 17 26.6 17 24.4a2.6 2.6 0 0 1 5-1.8 2.6 2.6 0 0 1 5 1.8c0 2.2-2.2 4.1-5 6.1Z" fill="#FFF7ED"/>
+          </svg>
+          <span><span class="brand-name" style="font-size:1.1rem">Hearth &amp; Hand</span><span class="brand-sub">Admin</span></span>
+        </a>
+        <span class="admin-chip"><span class="dot" aria-hidden="true"></span>Demo Admin</span>
+        <div class="admin-actions">
+          <button class="btn btn-ghost btn-sm" id="viewSiteBtn" type="button">View site</button>
+          <button class="btn btn-danger btn-sm" id="resetDemoBtn" type="button">Reset demo data</button>
+          <button class="btn btn-dark btn-sm" id="logoutBtn" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main" id="admin-main">
+      <div class="admin-banner" role="note" style="margin-bottom:24px">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5L21.5 20h-19L12 3.5z"/><path d="M12 10v4.5M12 17.2h.01"/></svg>
+        <span><strong>This dashboard is a front-end demonstration.</strong> Authentication is simulated in the browser, and every change is saved only to this browser's localStorage — it is not production-secure and never leaves your device.</span>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Dashboard sections">
+        <button class="admin-tab" data-tab="overview" aria-selected="true" role="tab">Overview</button>
+        <button class="admin-tab" data-tab="services" aria-selected="false" role="tab">Services</button>
+        <button class="admin-tab" data-tab="journal" aria-selected="false" role="tab">Home Care Journal</button>
+      </div>
+
+      <!-- Overview -->
+      <section id="tab-overview" role="tabpanel" aria-label="Overview">
+        <div class="admin-panel-title">
+          <div>
+            <h2>Overview</h2>
+            <p class="sub">Everything you publish here appears instantly on the public storefront.</p>
+          </div>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="admin-card">
+          <div class="admin-card-head"><h3>Getting started</h3><span class="chip chip-olive">Demo data in localStorage</span></div>
+          <div style="padding:20px 22px;display:grid;gap:12px;color:var(--ink-soft);font-size:14.5px">
+            <p style="color:var(--ink)">First visit? The catalog and journal are pre-seeded with realistic demo content.</p>
+            <p><strong style="color:var(--ink)">Services</strong> — add, edit or delete fixed-price packages (title, category, flat price, duration, what's included).</p>
+            <p><strong style="color:var(--ink)">Home Care Journal</strong> — publish, edit or remove short articles shown on the landing page.</p>
+            <p><strong style="color:var(--ink)">Reset demo data</strong> — restores the original seed catalog and clears any edits.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="tab-services" role="tabpanel" aria-label="Service management" hidden>
+        <div class="admin-panel-title">
+          <div>
+            <h2>Service packages</h2>
+            <p class="sub">Create, update and delete the fixed-price services shown in the public catalog.</p>
+          </div>
+          <button class="btn btn-primary" id="addServiceBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Add service
+          </button>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><h3>Catalog</h3><span class="chip" id="svcCountChip">—</span></div>
+          <div id="serviceTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- Journal -->
+      <section id="tab-journal" role="tabpanel" aria-label="Journal management" hidden>
+        <div class="admin-panel-title">
+          <div>
+            <h2>Home Care Journal</h2>
+            <p class="sub">Publish practical articles to the public journal section.</p>
+          </div>
+          <button class="btn btn-primary" id="addPostBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            New article
+          </button>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head"><h3>Articles</h3><span class="chip" id="postCountChip">—</span></div>
+          <div id="postTableWrap"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-root" id="modalRoot" hidden></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script defer src="./js/store.js"></script>
+  <script defer src="./js/admin.js"></script>
+</body>
+</html>
